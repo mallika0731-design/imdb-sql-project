@@ -1,6 +1,6 @@
 # IMDb SQL Analytics Project
 
-SQL analysis of IMDb's public dataset using MySQL — window functions, recursive CTEs, self-joins, and query optimization.
+SQL analysis of IMDb's public dataset using MySQL : window functions, recursive CTEs, self-joins, and query optimization.
 
 ## What this does
 
@@ -8,8 +8,8 @@ Loads IMDb's public movie/cast/crew data into MySQL, then runs 7 analytical quer
 
 ## Stack
 
-- **Python** (pandas, SQLAlchemy) — downloads and loads IMDb's raw TSV datasets into MySQL
-- **MySQL 8.0** — all analysis done in pure SQL, no pandas/dataframes for the analytical layer
+- **Python** (pandas, SQLAlchemy) : downloads and loads IMDb's raw TSV datasets into MySQL
+- **MySQL 8.0** : all analysis done in pure SQL
 
 ## Dataset
 
@@ -36,9 +36,9 @@ IMDb's official non-commercial datasets ([datasets.imdbws.com](https://datasets.
 
 ## Files
 
-- `load_imdb_data.py` — downloads IMDb data, filters it, loads it into MySQL
-- `queries.sql` — all 7 analytical queries
-- `IMDb SQL Project Documentation.docx` — full write-up with code, notes, and results
+- `load_imdb_data.py` : downloads IMDb data, filters it, loads it into MySQL
+- `queries.sql` : all 7 analytical queries
+- `IMDb SQL Project Documentation.docx` : full write-up with code, notes, and results
 
 ## Setup
 
@@ -51,5 +51,4 @@ mysql -u root imdb_project < queries.sql
 
 ## Notes
 
-- Self-joins in Q4/Q6 are restricted to top-3 billed actors per movie — the full 522K-row self-join wasn't practical on limited hardware, so the query is scoped to lead cast instead of the entire crew list.
 - Indexes added on all join/filter columns (`tconst`, `nconst`, `startyear`).
